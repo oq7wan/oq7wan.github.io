@@ -13,8 +13,6 @@ header{background:#006400;color:#fff;height:100px;position:fixed;top:0;width:100
 nav{background:#228B22;position:fixed;top:100px;width:100%;padding:10px;text-align:center;z-index:999}
 nav a{color:#fff;text-decoration:none;margin:0 10px;font-weight:bold}
 .container{max-width:1100px;margin:auto;padding:30px 20px}
-.hero{text-align:center;margin-bottom:35px}
-.hero h1{color:#006400}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px}
 .card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 5px 15px rgba(0,0,0,.12);cursor:pointer;transition:.3s}
 .card:hover{transform:translateY(-8px)}
@@ -23,12 +21,12 @@ nav a{color:#fff;text-decoration:none;margin:0 10px;font-weight:bold}
 .card p{padding:0 15px 20px;color:#555}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:20px;z-index:5000}
 .modal.show{display:flex}
-.modal-content{background:#fff;max-width:850px;width:95%;border-radius:20px;overflow:hidden}
+.modal-content{background:#fff;max-width:850px;width:95%;border-radius:20px;overflow:hidden;max-height:90vh;overflow-y:auto}
 .modal-content img{width:100%;height:380px;object-fit:cover}
-.modal-body{padding:25px}.close{position:absolute;left:25px;top:15px;color:#fff;font-size:40px;cursor:pointer}
+.modal-body{padding:25px}.close{position:absolute;left:25px;top:15px;color:#fff;font-size:40px;cursor:pointer;z-index:6000}
 footer{background:#006400;color:#fff;text-align:center;padding:30px;margin-top:50px}
 @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-.game-btn{flex:1;padding:10px;border:none;border-radius:12px;color:#fff;font-weight:bold;cursor:pointer;font-family:'Tajawal',sans-serif}
+.game-btn{flex:1;padding:12px;border:none;border-radius:12px;color:#fff;font-weight:bold;cursor:pointer;font-family:'Tajawal',sans-serif;font-size:15px}
 </style>
 </head>
 <body>
@@ -49,68 +47,98 @@ footer{background:#006400;color:#fff;text-align:center;padding:30px;margin-top:5
 <div class="card" onclick="openCard('عالم أحياء عربي','الجاحظ من أوائل من وصفوا تأثير البيئة في الكائنات الحية.','create_a_high_quality_educational_265f9bce14.png')"><img src="images/scientist.png"><h3>👩‍🔬 عالم أحياء عربي</h3><p>علماء ألهموا الأجيال.</p></div>
 <div class="card" onclick="openCard('سؤال تفكير','ماذا سيحدث للنظام البيئي إذا اختفت الملقحات؟','create_a_high_quality_wide_640cc07570.png')"><img src="images/questionOftheWeek.png"><h3>❓ سؤال تفكير</h3><p>حلل واستنتج.</p></div>
 
-<!-- بطاقة لعبة الصورة المخفية - بنفس تنسيق البطاقات -->
-<div class="card" style="cursor:default">
+<!-- بطاقة اللعبة - بتكبر زي الباقي -->
+<div class="card" onclick="openGame()">
   <div style="position:relative">
     <img src="images/microscopy.png" alt="الصورة المخفية">
-    <div id="gridCover" style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:3px;background:#fff;padding:3px"></div>
-    <span style="position:absolute;top:12px;right:12px;background:#FF9800;color:#fff;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold">🎮 لعبة الأسبوع</span>
+    <div style="position:absolute;inset:0;background:rgba(255,204,128,0.95);display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:3px;padding:3px">
+      <div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div>
+      <div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div>
+      <div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div>
+      <div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div>
+    </div>
+    <span style="position:absolute;top:12px;right:12px;background:#FF9800;color:#fff;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold;z-index:2">🎮 لعبة الأسبوع</span>
   </div>
   <h3>🔍 الصورة المخفية</h3>
-  <p style="padding-bottom:5px">اضغط على المربعات لتكشف جزء من الصورة، كل كشف بيخسرك 5 نقاط!</p>
-  <div style="display:flex;justify-content:space-between;background:#FFF8E1;margin:0 15px 12px;padding:10px 12px;border-radius:12px">
-    <span id="gameScore" style="font-weight:bold;color:#2E7D32">⭐ نقاطك: 100</span>
-    <span id="gameTries" style="color:#888;font-size:13px">كشفت: 0 من 16</span>
-  </div>
-  <div style="display:flex;gap:8px;padding:0 15px 10px">
-    <button class="game-btn" style="background:#FF9800" onclick="checkAnswer('مجهر')">🔬 مجهر</button>
-    <button class="game-btn" style="background:#4CAF50" onclick="checkAnswer('خلية')">🧫 خلية</button>
-    <button class="game-btn" style="background:#2196F3" onclick="checkAnswer('حمض نووي')">🧬 حمض نووي</button>
-  </div>
-  <p id="gameResult" style="text-align:center;font-weight:bold;min-height:24px;padding:0 15px 5px"></p>
-  <div style="padding:0 15px 20px"><button onclick="location.reload()" style="width:100%;padding:10px;border:1.5px solid #FF9800;background:#fff;color:#E65100;border-radius:12px;font-weight:bold;cursor:pointer">العب مرة تانية 🔄</button></div>
+  <p>اضغط لتكبير اللعبة والعب! كل مربع بتكشفه بيخسرك 5 نقاط.</p>
 </div>
 
 </div></div>
+
+<!-- مودال البطاقات العادية -->
 <div id="modal" class="modal"><span class="close" onclick="closeCard()">&times;</span><div class="modal-content"><img id="mimg"><div class="modal-body"><h2 id="mt"></h2><p id="mp"></p></div></div></div>
+
+<!-- مودال اللعبة الكبير -->
+<div id="gameModal" class="modal"><span class="close" onclick="closeGame()">&times;</span><div class="modal-content">
+  <div style="position:relative">
+    <img src="images/microscopy.png" style="height:380px" alt="الصورة المخفية">
+    <div id="gridCover" style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:4px;background:#fff;padding:4px"></div>
+  </div>
+  <div class="modal-body" style="text-align:center">
+    <h2 style="color:#006400;margin-top:0">🔍 الصورة المخفية</h2>
+    <p style="color:#555">اضغط على المربعات لتكشف جزء من الصورة، كل كشف بيخسرك 5 نقاط!</p>
+    <div style="display:flex;justify-content:space-between;background:#FFF8E1;padding:12px 14px;border-radius:12px;margin-bottom:14px">
+      <span id="gameScore" style="font-weight:bold;color:#2E7D32">⭐ نقاطك: 100</span>
+      <span id="gameTries" style="color:#888">كشفت: 0 من 16</span>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="game-btn" style="background:#FF9800" onclick="checkAnswer('مجهر')">🔬 مجهر</button>
+      <button class="game-btn" style="background:#4CAF50" onclick="checkAnswer('خلية')">🧫 خلية</button>
+      <button class="game-btn" style="background:#2196F3" onclick="checkAnswer('حمض نووي')">🧬 حمض نووي</button>
+    </div>
+    <p id="gameResult" style="font-weight:bold;min-height:24px;margin-top:12px"></p>
+    <button onclick="resetGame()" style="width:100%;padding:10px;border:1.5px solid #FF9800;background:#fff;color:#E65100;border-radius:12px;font-weight:bold;cursor:pointer">العب مرة تانية 🔄</button>
+  </div>
+</div></div>
+
 <footer style="background:#006400;color:white;text-align:center;padding:30px;margin-top:50px"><img src="images/icon.png" width="60" style="animation:spin 5s linear infinite"><p>جميع الحقوق محفوظة © أُقْحُوان 2026</p><button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="padding:8px 16px;border:none;border-radius:20px;background:#228B22;color:white;cursor:pointer">↑ أعلى</button></footer>
 <script>
 function openCard(t,p,i){mt.innerText=t;mp.innerText=p;mimg.src=i;modal.classList.add('show')}
 function closeCard(){modal.classList.remove('show')}
 modal.onclick=e=>{if(e.target===modal)closeCard()}
 
-let score = 100, revealed = 0, finished = false;
-const grid = document.getElementById('gridCover');
-for(let i=0;i<16;i++){
-  const box = document.createElement('div');
-  box.textContent = '❓';
-  box.style.cssText = 'background:#FFE0B2;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;border-radius:4px';
-  box.onclick = function(){
-    if(finished || this.dataset.open) return;
-    this.dataset.open = '1';
-    this.style.opacity = '0';
-    this.style.pointerEvents = 'none';
-    revealed++;
-    score = Math.max(0, score - 5);
-    document.getElementById('gameScore').textContent = '⭐ نقاطك: ' + score;
-    document.getElementById('gameTries').textContent = 'كشفت: ' + revealed + ' من 16';
-  };
-  grid.appendChild(box);
+function openGame(){buildGrid();gameModal.classList.add('show')}
+function closeGame(){gameModal.classList.remove('show')}
+gameModal.onclick=e=>{if(e.target===gameModal)closeGame()}
+
+let score=100, revealed=0, finished=false;
+function buildGrid(){
+  const grid=document.getElementById('gridCover');
+  grid.innerHTML=''; grid.style.display='grid';
+  score=100; revealed=0; finished=false;
+  document.getElementById('gameScore').textContent='⭐ نقاطك: 100';
+  document.getElementById('gameTries').textContent='كشفت: 0 من 16';
+  document.getElementById('gameResult').textContent='';
+  for(let i=0;i<16;i++){
+    const box=document.createElement('div');
+    box.textContent='❓';
+    box.style.cssText='background:#FFE0B2;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;border-radius:6px';
+    box.onclick=function(){
+      if(finished||this.dataset.open) return;
+      this.dataset.open='1'; this.style.opacity='0'; this.style.pointerEvents='none';
+      revealed++; score=Math.max(0,score-5);
+      document.getElementById('gameScore').textContent='⭐ نقاطك: '+score;
+      document.getElementById('gameTries').textContent='كشفت: '+revealed+' من 16';
+    };
+    grid.appendChild(box);
+  }
 }
 function checkAnswer(choice){
   if(finished) return;
-  const res = document.getElementById('gameResult');
-  if(choice === 'مجهر'){
-    finished = true;
-    grid.style.display = 'none';
-    res.textContent = score >= 85 ? 'صح! 🎉 عبقري! معك ' + score + ' نقطة 🏆' : 'صح! 🎉 معك ' + score + ' نقطة 👏';
-    res.style.color = '#2E7D32';
+  const res=document.getElementById('gameResult');
+  if(choice==='مجهر'){
+    finished=true;
+    document.getElementById('gridCover').style.display='none';
+    res.textContent= score>=85 ? 'صح! 🎉 عبقري! معك '+score+' نقطة 🏆' : 'صح! 🎉 معك '+score+' نقطة 👏';
+    res.style.color='#2E7D32';
   } else {
-    score = Math.max(0, score - 5);
-    document.getElementById('gameScore').textContent = '⭐ نقاطك: ' + score;
-    res.textContent = 'غلط! -5 نقاط، كشّف مربع تاني وحاول 😉';
-    res.style.color = '#D32F2F';
+    score=Math.max(0,score-5);
+    document.getElementById('gameScore').textContent='⭐ نقاطك: '+score;
+    res.textContent='غلط! -5 نقاط، كشّف مربع تاني وحاول 😉';
+    res.style.color='#D32F2F';
   }
 }
+function resetGame(){buildGrid()}
+buildGrid();
 </script>
 </body></html>
