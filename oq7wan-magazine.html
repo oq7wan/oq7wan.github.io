@@ -57,5 +57,72 @@ function openCard(t,p,i){mt.innerText=t;mp.innerText=p;mimg.src=i;modal.classLis
 function closeCard(){modal.classList.remove('show')}
 modal.onclick=e=>{if(e.target===modal)closeCard()}
 </script>
+   <!-- ===== لعبة الصورة المخفية - 16 مربع ===== -->
+<section style="background:#FFF8E1; border:3px dashed #FF9800; border-radius:20px; padding:20px; margin:20px 0; text-align:center;">
+  <h2 style="color:#E65100; margin:0;">🔍 لعبة الصورة المخفية</h2>
+  <p style="color:#555;">اضغط على المربعات لتكشف جزء صغير، كل كشف بيخسرك 5 نقاط!</p>
+
+  <p id="gameScore3" style="font-weight:bold; font-size:18px; color:#2E7D32;">نقاطك: 100 ⭐</p>
+  <p id="gameTries3" style="color:#888; font-size:14px;">كشفت: 0 من 16 مربع</p>
+
+  <div style="position:relative; max-width:340px; margin:15px auto; border-radius:15px; overflow:hidden; box-shadow:0 5px 15px rgba(0,0,0,0.2);">
+    <img src="microscopy.png" alt="صورة مخفية" style="width:100%; display:block; aspect-ratio:1/1; object-fit:cover;">
+    <div id="gridCover3" style="position:absolute; inset:0; display:grid; grid-template-columns:repeat(4, 1fr); grid-template-rows:repeat(4, 1fr); gap:3px; background:#fff; padding:3px;"></div>
+  </div>
+
+  <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:10px;">
+    <button onclick="checkAnswer3('مجهر')" style="padding:10px 16px; border:none; border-radius:20px; background:#FF9800; color:#fff; font-weight:bold; cursor:pointer;">🔬 مجهر</button>
+    <button onclick="checkAnswer3('خلية')" style="padding:10px 16px; border:none; border-radius:20px; background:#4CAF50; color:#fff; font-weight:bold; cursor:pointer;">🧫 خلية</button>
+    <button onclick="checkAnswer3('حمض نووي')" style="padding:10px 16px; border:none; border-radius:20px; background:#2196F3; color:#fff; font-weight:bold; cursor:pointer;">🧬 حمض نووي</button>
+  </div>
+
+  <p id="gameResult3" style="font-weight:bold; min-height:24px; margin-top:12px;"></p>
+  <button onclick="location.reload()" style="padding:8px 18px; border:2px solid #FF9800; background:#fff; color:#E65100; border-radius:20px; font-weight:bold; cursor:pointer;">العب مرة تانية 🔄</button>
+</section>
+
+<script>
+let score3 = 100;
+let revealed3 = 0;
+let finished3 = false;
+
+const grid3 = document.getElementById('gridCover3');
+for(let i=0; i<16; i++){
+  const box = document.createElement('div');
+  box.textContent = '❓';
+  box.style.cssText = 'background:#FFCC80; display:flex; align-items:center; justify-content:center; font-size:22px; cursor:pointer; border-radius:6px;';
+  box.onclick = function(){
+    if(finished3 || this.dataset.open) return;
+    this.dataset.open = '1';
+    this.style.opacity = '0';
+    this.style.pointerEvents = 'none';
+    revealed3++;
+    score3 = Math.max(0, score3 - 5);
+    document.getElementById('gameScore3').textContent = 'نقاطك: ' + score3 + ' ⭐';
+    document.getElementById('gameTries3').textContent = 'كشفت: ' + revealed3 + ' من 16 مربع';
+  };
+  grid3.appendChild(box);
+}
+
+function checkAnswer3(choice){
+  if(finished3) return;
+  const res = document.getElementById('gameResult3');
+  if(choice === 'مجهر'){
+    finished3 = true;
+    grid3.style.display = 'none';
+    let msg = 'صح! 🎉 ';
+    if(score3 >= 85) msg += 'واو! عبقري! خلصتها معك ' + score3 + ' نقطة! 🏆';
+    else if(score3 >= 60) msg += 'ممتاز! خلصتها معك ' + score3 + ' نقطة! 👏';
+    else msg += 'أخيراً! خلصتها معك ' + score3 + ' نقطة! 💪';
+    res.textContent = msg;
+    res.style.color = '#2E7D32';
+  } else {
+    score3 = Math.max(0, score3 - 5);
+    document.getElementById('gameScore3').textContent = 'نقاطك: ' + score3 + ' ⭐';
+    res.textContent = 'غلط! -5 نقاط، كشّف مربع تاني وحاول 😉';
+    res.style.color = '#D32F2F';
+  }
+}
+</script>
+<!-- ===== نهاية اللعبة ===== -->
 </body></html>
 
