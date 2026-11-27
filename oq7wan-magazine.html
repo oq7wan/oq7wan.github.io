@@ -31,6 +31,7 @@ footer{background:#006400;color:#fff;text-align:center;padding:30px;margin-top:5
 .quiz-btn:hover{background:#DCEDC8}
 .quiz-btn.correct{background:#4CAF50 !important;color:#fff;border-color:#4CAF50}
 .quiz-btn.wrong{background:#EF5350 !important;color:#fff;border-color:#EF5350}
+.hint-box{background:#FFF3E0;border:2px dashed #FF9800;border-radius:14px;padding:14px;margin-bottom:10px;font-weight:bold;color:#333;line-height:1.6}
 </style>
 </head>
 <body>
@@ -61,18 +62,26 @@ footer{background:#006400;color:#fff;text-align:center;padding:30px;margin-top:5
       <div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div>
       <div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div>
     </div>
-    <span style="position:absolute;top:12px;right:12px;background:#FF9800;color:#fff;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold;z-index:2">🎮 لعبة الأسبوع</span>
+    <span style="position:absolute;top:12px;right:12px;background:#FF9800;color:#fff;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold;z-index:2">🎮 لعبة 1</span>
   </div>
   <h3>🔍 الصورة المخفية</h3>
   <p>اضغط لتكبير اللعبة والعب! كل مربع بتكشفه بيخسرك 5 نقاط.</p>
 </div>
 
-<!-- بطاقة مختبر التحدي الجديدة -->
+<!-- بطاقة مختبر التحدي -->
 <div class="card" onclick="openQuiz()">
   <img src="images/questionOftheWeek.png" alt="مختبر التحدي">
-  <span style="display:inline-block;margin:0 15px;background:#7B1FA2;color:#fff;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold">🧪 لعبة جديدة</span>
+  <span style="display:inline-block;margin:0 15px;background:#7B1FA2;color:#fff;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold">🧪 لعبة 2</span>
   <h3 style="padding-top:10px">🧪 مختبر التحدي</h3>
-  <p>5 أسئلة سريعة، معك 15 ثانية لكل سؤال! جاوب صح واجمع 50 نقطة وخذ لقب عالم صغير!</p>
+  <p>5 أسئلة سريعة، معك 15 ثانية لكل سؤال! جاوب صح واجمع 50 نقطة!</p>
+</div>
+
+<!-- بطاقة من أنا الجديدة -->
+<div class="card" onclick="openWho()">
+  <img src="images/wonderOrganism.png" alt="من أنا">
+  <span style="display:inline-block;margin:0 15px;background:#0097A7;color:#fff;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold">🐻 لعبة 3 - جديدة</span>
+  <h3 style="padding-top:10px">🐻 من أنا؟</h3>
+  <p>أنا كائن حي مدهش! اقرأ التلميحات وخمن من أنا بأقل تلميحات، عشان تحافظ على نقاطك!</p>
 </div>
 
 </div></div>
@@ -124,13 +133,33 @@ footer{background:#006400;color:#fff;text-align:center;padding:30px;margin-top:5
   </div>
 </div></div>
 
+<!-- مودال من أنا -->
+<div id="whoModal" class="modal"><span class="close" onclick="closeWho()">&times;</span><div class="modal-content">
+  <div style="background:#0097A7;color:#fff;padding:25px;text-align:center">
+    <h2 style="margin:0">🐻 من أنا؟</h2>
+    <p style="margin:8px 0 0">خمن الكائن من التلميحات! كل تلميح زيادة بيخسرك 10 نقاط</p>
+  </div>
+  <div class="modal-body" style="text-align:center">
+    <div style="display:flex;justify-content:space-between;background:#E0F7FA;padding:12px 14px;border-radius:12px;margin-bottom:14px">
+      <span id="whoScore" style="font-weight:bold;color:#00796B">⭐ نقاطك: 100</span>
+      <span id="whoRound" style="color:#888">الكائن 1 من 3</span>
+    </div>
+    <div id="whoHints"></div>
+    <button id="whoHintBtn" onclick="showNextHint()" style="width:100%;padding:12px;border:2px dashed #0097A7;background:#fff;color:#0097A7;border-radius:12px;font-weight:bold;cursor:pointer;margin-bottom:14px">💡 اكشف تلميح جديد (-10 نقاط)</button>
+    <div id="whoAnswers"></div>
+    <p id="whoFeedback" style="font-weight:bold;min-height:26px;margin-top:10px"></p>
+    <button id="whoNext" onclick="nextWho()" style="display:none;width:100%;padding:12px;border:none;border-radius:12px;background:#006400;color:#fff;font-weight:bold;cursor:pointer">الكائن التالي ➡️</button>
+    <button onclick="startWho()" style="width:100%;margin-top:10px;padding:10px;border:1.5px solid #0097A7;background:#fff;color:#0097A7;border-radius:12px;font-weight:bold;cursor:pointer">العب من جديد 🔄</button>
+  </div>
+</div></div>
+
 <footer style="background:#006400;color:white;text-align:center;padding:30px;margin-top:50px"><img src="images/icon.png" width="60" style="animation:spin 5s linear infinite"><p>جميع الحقوق محفوظة © أُقْحُوان 2026</p><button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="padding:8px 16px;border:none;border-radius:20px;background:#228B22;color:white;cursor:pointer">↑ أعلى</button></footer>
 <script>
 function openCard(t,p,i){mt.innerText=t;mp.innerText=p;mimg.src=i;modal.classList.add('show')}
 function closeCard(){modal.classList.remove('show')}
 modal.onclick=e=>{if(e.target===modal)closeCard()}
 
-// لعبة الصورة المخفية
+// اللعبة 1 - الصورة المخفية
 function openGame(){buildGrid();gameModal.classList.add('show')}
 function closeGame(){gameModal.classList.remove('show')}
 gameModal.onclick=e=>{if(e.target===gameModal)closeGame()}
@@ -174,23 +203,19 @@ function checkAnswer(choice){
 function resetGame(){buildGrid()}
 buildGrid();
 
-// مختبر التحدي
+// اللعبة 2 - مختبر التحدي
 const quizData=[
-  {q:"أي عضو في الخلية يعتبر مصنع الطاقة؟", a:["النواة","الميتوكندريا","الريبوسوم","الغشاء الخلوي"], correct:1, info:"الميتوكندريا هي مصنع الطاقة، بتحول الغذاء لطاقة!"},
+  {q:"أي عضو في الخلية يعتبر مصنع الطاقة؟", a:["النواة","الميتوكندريا","الريبوسوم","الغشاء الخلوي"], correct:1, info:"الميتوكندريا هي مصنع الطاقة!"},
   {q:"ما هو العضو المسؤول عن ضخ الدم في الجسم؟", a:["الكبد","الرئة","القلب","الدماغ"], correct:2, info:"القلب بيضخ الدم لكل الجسم!"},
-  {q:"أي مما يلي يعتبر من المنتجات في السلسلة الغذائية؟", a:["الأسد","النبات الأخضر","الغزال","البكتيريا"], correct:1, info:"النبات الأخضر منتج، لأنه بيصنع غذاءه بالبناء الضوئي!"},
-  {q:"ما هو الحمض النووي المسؤول عن نقل الصفات الوراثية؟", a:["DNA","RNA","البروتين","الدهون"], correct:0, info:"DNA هو اللي بيحمل الصفات الوراثية من الآباء للأبناء!"},
-  {q:"ماذا يحدث إذا اختفت النحل من النظام البيئي؟", a:["بتزيد النباتات","بتقل عملية التلقيح","بتزيد الأمطار","لا يحدث شيء"], correct:1, info:"النحل ملقح مهم، إذا اختفى بتقل النباتات والثمار!"}
+  {q:"أي مما يلي يعتبر من المنتجات في السلسلة الغذائية؟", a:["الأسد","النبات الأخضر","الغزال","البكتيريا"], correct:1, info:"النبات الأخضر منتج بالبناء الضوئي!"},
+  {q:"ما هو الحمض النووي المسؤول عن نقل الصفات الوراثية؟", a:["DNA","RNA","البروتين","الدهون"], correct:0, info:"DNA بيحمل الصفات الوراثية!"},
+  {q:"ماذا يحدث إذا اختفت النحل من النظام البيئي؟", a:["بتزيد النباتات","بتقل عملية التلقيح","بتزيد الأمطار","لا يحدث شيء"], correct:1, info:"النحل ملقح مهم!"}
 ];
 let qIndex=0, qScore=0, qTimer, qTime=15, qAnswered=false;
 function openQuiz(){quizModal.classList.add('show'); startQuiz()}
 function closeQuiz(){clearInterval(qTimer); quizModal.classList.remove('show')}
 quizModal.onclick=e=>{if(e.target===quizModal)closeQuiz()}
-function startQuiz(){
-  qIndex=0; qScore=0;
-  document.getElementById('quizScore').textContent='⭐ نقاطك: 0';
-  showQuiz();
-}
+function startQuiz(){ qIndex=0; qScore=0; document.getElementById('quizScore').textContent='⭐ نقاطك: 0'; showQuiz(); }
 function showQuiz(){
   qAnswered=false;
   document.getElementById('quizNext').style.display='none';
@@ -199,67 +224,95 @@ function showQuiz(){
   document.getElementById('quizBar').style.width=(qIndex*20)+'%';
   const item=quizData[qIndex];
   document.getElementById('quizQuestion').textContent=item.q;
-  const box=document.getElementById('quizAnswers');
-  box.innerHTML='';
+  const box=document.getElementById('quizAnswers'); box.innerHTML='';
   item.a.forEach((ans,i)=>{
-    const b=document.createElement('button');
-    b.className='quiz-btn'; b.textContent=ans;
-    b.onclick=()=>answerQuiz(i,b);
-    box.appendChild(b);
+    const b=document.createElement('button'); b.className='quiz-btn'; b.textContent=ans; b.onclick=()=>answerQuiz(i,b); box.appendChild(b);
   });
-  clearInterval(qTimer);
-  qTime=15;
-  document.getElementById('quizTimer').textContent='⏰ '+qTime;
-  qTimer=setInterval(()=>{
-    qTime--;
-    document.getElementById('quizTimer').textContent='⏰ '+qTime;
-    if(qTime<=0){
-      clearInterval(qTimer);
-      if(!qAnswered) timeUp();
-    }
-  },1000);
+  clearInterval(qTimer); qTime=15; document.getElementById('quizTimer').textContent='⏰ '+qTime;
+  qTimer=setInterval(()=>{ qTime--; document.getElementById('quizTimer').textContent='⏰ '+qTime; if(qTime<=0){ clearInterval(qTimer); if(!qAnswered) timeUp(); } },1000);
 }
 function answerQuiz(i,btn){
-  if(qAnswered) return;
-  qAnswered=true; clearInterval(qTimer);
-  const item=quizData[qIndex];
-  const btns=document.querySelectorAll('#quizAnswers .quiz-btn');
-  if(i===item.correct){
-    qScore+=10;
-    btn.classList.add('correct');
-    document.getElementById('quizFeedback').textContent='صح! 🎉 +10 نقاط - '+item.info;
-    document.getElementById('quizFeedback').style.color='#2E7D32';
-  } else {
-    btn.classList.add('wrong');
-    btns[item.correct].classList.add('correct');
-    document.getElementById('quizFeedback').textContent='غلط! 😅 الصح هو: '+item.a[item.correct]+' - '+item.info;
-    document.getElementById('quizFeedback').style.color='#D32F2F';
-  }
+  if(qAnswered) return; qAnswered=true; clearInterval(qTimer);
+  const item=quizData[qIndex]; const btns=document.querySelectorAll('#quizAnswers .quiz-btn');
+  if(i===item.correct){ qScore+=10; btn.classList.add('correct'); document.getElementById('quizFeedback').textContent='صح! 🎉 +10 - '+item.info; document.getElementById('quizFeedback').style.color='#2E7D32'; }
+  else { btn.classList.add('wrong'); btns[item.correct].classList.add('correct'); document.getElementById('quizFeedback').textContent='غلط! 😅 الصح: '+item.a[item.correct]+' - '+item.info; document.getElementById('quizFeedback').style.color='#D32F2F'; }
   document.getElementById('quizScore').textContent='⭐ نقاطك: '+qScore;
-  document.getElementById('quizNext').textContent = qIndex===4 ? 'شوف نتيجتك 🏆' : 'السؤال التالي ➡️';
-  document.getElementById('quizNext').style.display='block';
+  document.getElementById('quizNext').textContent = qIndex===4 ? 'شوف نتيجتك 🏆' : 'السؤال التالي ➡️'; document.getElementById('quizNext').style.display='block';
 }
 function timeUp(){
-  qAnswered=true;
-  const item=quizData[qIndex];
-  const btns=document.querySelectorAll('#quizAnswers .quiz-btn');
-  btns[item.correct].classList.add('correct');
-  document.getElementById('quizFeedback').textContent='خلص الوقت! ⏰ الصح هو: '+item.a[item.correct]+' - '+item.info;
-  document.getElementById('quizFeedback').style.color='#D32F2F';
-  document.getElementById('quizNext').textContent = qIndex===4 ? 'شوف نتيجتك 🏆' : 'السؤال التالي ➡️';
-  document.getElementById('quizNext').style.display='block';
+  qAnswered=true; const item=quizData[qIndex]; const btns=document.querySelectorAll('#quizAnswers .quiz-btn'); btns[item.correct].classList.add('correct');
+  document.getElementById('quizFeedback').textContent='خلص الوقت! ⏰ الصح: '+item.a[item.correct]+' - '+item.info; document.getElementById('quizFeedback').style.color='#D32F2F';
+  document.getElementById('quizNext').textContent = qIndex===4 ? 'شوف نتيجتك 🏆' : 'السؤال التالي ➡️'; document.getElementById('quizNext').style.display='block';
 }
 function nextQuiz(){
   if(qIndex<4){ qIndex++; showQuiz(); }
+  else { clearInterval(qTimer); document.getElementById('quizBar').style.width='100%'; let title = qScore===50 ? 'واو! عبقري أحياء! 🏆' : qScore>=30 ? 'ممتاز! عالم صغير! 👏🧑‍🔬' : 'حاول مرة تانية، انت بتقدر! 💪'; document.getElementById('quizQuestion').textContent= title + ' جبت ' + qScore + ' من 50!'; document.getElementById('quizAnswers').innerHTML=''; document.getElementById('quizFeedback').textContent='شارك نتيجتك مع رفقاتك! 📸'; document.getElementById('quizNext').style.display='none'; document.getElementById('quizTimer').textContent='🎉'; }
+}
+
+// اللعبة 3 - من أنا؟
+const whoData=[
+  {hints:["أنا بعيش في المي وعاليابسة","جلدي رطب وناعم","بقدر أنط مسافات بعيدة","ببدأ حياتي كشرغوف"], options:["ضفدع","سلحفاة","سمكة","تمساح"], correct:0, fact:"الضفدع من البرمائيات، بيبدأ حياته كشرغوف في المي!"},
+  {hints:["أنا أصغر كائن ممكن تشوفه","أنا بعيش في كل مكان، حتى جواتك","بعض أنواعي مفيدة وبعضها بيمرض","بقدر أتكاثر بسرعة رهيبة"], options:["فيروس","بكتيريا","فطر","دودة"], correct:1, fact:"البكتيريا كائنات وحيدة الخلية، منها المفيد ومنها الممرض!"},
+  {hints:["أنا بقدر أعيش في الفضاء","أنا صغير كتير، أصغر من النملة بكتير","بقدر أتحمل حرارة وبرودة قاسية","عندي 8 أرجل"], options:["عنكبوت","تارديغراد","نملة","خنفساء"], correct:1, fact:"التارديغراد أقوى كائن على الأرض، بيتحمل الفضاء!"}
+];
+let whoIndex=0, whoScore=100, whoHintCount=0, whoAnswered=false;
+function openWho(){whoModal.classList.add('show'); startWho()}
+function closeWho(){whoModal.classList.remove('show')}
+whoModal.onclick=e=>{if(e.target===whoModal)closeWho()}
+function startWho(){ whoIndex=0; whoScore=100; showWho(); }
+function showWho(){
+  whoHintCount=0; whoAnswered=false;
+  document.getElementById('whoScore').textContent='⭐ نقاطك: '+whoScore;
+  document.getElementById('whoRound').textContent='الكائن '+(whoIndex+1)+' من 3';
+  document.getElementById('whoFeedback').textContent='';
+  document.getElementById('whoNext').style.display='none';
+  document.getElementById('whoHintBtn').style.display='block';
+  const item=whoData[whoIndex];
+  const hintsBox=document.getElementById('whoHints');
+  hintsBox.innerHTML='';
+  const first=document.createElement('div'); first.className='hint-box'; first.textContent='💡 تلميح 1: '+item.hints[0]; hintsBox.appendChild(first);
+  whoHintCount=1;
+  const ansBox=document.getElementById('whoAnswers'); ansBox.innerHTML='';
+  item.options.forEach((opt,i)=>{
+    const b=document.createElement('button'); b.className='quiz-btn'; b.textContent=opt; b.onclick=()=>answerWho(i,b); ansBox.appendChild(b);
+  });
+}
+function showNextHint(){
+  const item=whoData[whoIndex];
+  if(whoHintCount>=item.hints.length){ document.getElementById('whoHintBtn').textContent='ما ضل تلميحات! خمن هلأ 😉'; return; }
+  whoScore=Math.max(0,whoScore-10);
+  document.getElementById('whoScore').textContent='⭐ نقاطك: '+whoScore;
+  const box=document.getElementById('whoHints');
+  const div=document.createElement('div'); div.className='hint-box'; div.textContent='💡 تلميح '+(whoHintCount+1)+': '+item.hints[whoHintCount]; box.appendChild(div);
+  whoHintCount++;
+  if(whoHintCount>=item.hints.length) document.getElementById('whoHintBtn').style.display='none';
+}
+function answerWho(i,btn){
+  if(whoAnswered) return; whoAnswered=true;
+  const item=whoData[whoIndex]; const btns=document.querySelectorAll('#whoAnswers .quiz-btn');
+  if(i===item.correct){
+    btn.classList.add('correct');
+    document.getElementById('whoFeedback').textContent='صح! 🎉 أنا '+item.options[i]+'! - '+item.fact;
+    document.getElementById('whoFeedback').style.color='#2E7D32';
+  } else {
+    btn.classList.add('wrong'); btns[item.correct].classList.add('correct');
+    document.getElementById('whoFeedback').textContent='غلط! 😅 أنا '+item.options[item.correct]+' - '+item.fact;
+    document.getElementById('whoFeedback').style.color='#D32F2F';
+    whoScore=Math.max(0,whoScore-5);
+    document.getElementById('whoScore').textContent='⭐ نقاطك: '+whoScore;
+  }
+  document.getElementById('whoHintBtn').style.display='none';
+  document.getElementById('whoNext').textContent = whoIndex===2 ? 'شوف نتيجتك النهائية 🏆' : 'الكائن التالي ➡️';
+  document.getElementById('whoNext').style.display='block';
+}
+function nextWho(){
+  if(whoIndex<2){ whoIndex++; showWho(); }
   else {
-    clearInterval(qTimer);
-    document.getElementById('quizBar').style.width='100%';
-    let title = qScore===50 ? 'واو! عبقري أحياء! 🏆' : qScore>=30 ? 'ممتاز! عالم صغير! 👏🧑‍🔬' : 'حاول مرة تانية، انت بتقدر! 💪';
-    document.getElementById('quizQuestion').textContent= title + ' جبت ' + qScore + ' من 50 نقطة!';
-    document.getElementById('quizAnswers').innerHTML='';
-    document.getElementById('quizFeedback').textContent='شارك نتيجتك مع رفقاتك! 📸';
-    document.getElementById('quizNext').style.display='none';
-    document.getElementById('quizTimer').textContent='🎉';
+    let title = whoScore>=85 ? 'واو! محقق كائنات! 🏆🔍' : whoScore>=60 ? 'ممتاز! خبير كائنات! 👏' : 'محاولة حلوة! جرب مرة تانية 💪';
+    document.getElementById('whoHints').innerHTML='<div class="hint-box" style="background:#E8F5E9">'+title+'<br>خلصت اللعبة معك '+whoScore+' نقطة من 100!</div>';
+    document.getElementById('whoAnswers').innerHTML='';
+    document.getElementById('whoFeedback').textContent='شارك نتيجتك! 📸';
+    document.getElementById('whoNext').style.display='none';
   }
 }
 </script>
