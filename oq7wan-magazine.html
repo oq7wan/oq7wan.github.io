@@ -1,1 +1,56 @@
 
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موسوعة أقحوان التفاعلية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;font-family:'Tajawal',sans-serif}
+body{margin:0;background:#f4f4f9;padding-top:160px}
+header{background:#006400;color:#fff;height:100px;position:fixed;top:0;width:100%;display:flex;align-items:center;justify-content:center;z-index:1000}
+.header-logo{width:60px;margin-left:15px}
+nav{background:#228B22;position:fixed;top:100px;width:100%;padding:10px;text-align:center;z-index:999}
+nav a{color:#fff;text-decoration:none;margin:0 10px;font-weight:bold}
+.container{max-width:1100px;margin:auto;padding:30px 20px}
+.hero{text-align:center;margin-bottom:35px}
+.hero h1{color:#006400}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px}
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 5px 15px rgba(0,0,0,.12);cursor:pointer;transition:.3s}
+.card:hover{transform:translateY(-8px)}
+.card img{width:100%;height:220px;object-fit:cover}
+.card h3{color:#006400;padding:15px 15px 5px}
+.card p{padding:0 15px 20px;color:#555}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:20px;z-index:5000}
+.modal.show{display:flex}
+.modal-content{background:#fff;max-width:850px;width:95%;border-radius:20px;overflow:hidden}
+.modal-content img{width:100%;height:380px;object-fit:cover}
+.modal-body{padding:25px}.close{position:absolute;left:25px;top:15px;color:#fff;font-size:40px;cursor:pointer}
+footer{background:#006400;color:#fff;text-align:center;padding:30px;margin-top:50px}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header><div style="display:flex;align-items:center;gap:15px"><img class="header-logo" src="images/icon.png"><h1>أُقْحُوان</h1></div></header>
+<nav><a href="#">الرئيسية</a><a href="lessonsInterface.html">الدروس</a><a href="examsinterface.html">الاختبارات</a><a href="project.html">الألعاب</a><a href="10th grade Interface.html">العاشر</a><a href="11th grade Interface.html">الحادي عشر</a><a href="12th grade Interface.html">الثاني عشر</a></nav>
+<div class="container">
+<div class="hero"><h1>🌼 موسوعة أقحوان التفاعلية</h1><p>اكتشف معلومة جديدة كل أسبوع</p></div>
+<div class="grid">
+<div class="card" onclick="openCard('هل تعلم؟','يحتوي جسم الإنسان على أكثر من 30 تريليون خلية تعمل بشكل متواصل.','create_a_high_quality_realistic_ae88f752f4.png')"><img src="create_a_high_quality_realistic_ae88f752f4.png"><h3>💡 هل تعلم؟</h3><p>معلومة أحيائية مميزة.</p></div>
+<div class="card" onclick="openCard('صورة اليوم المجهرية','صورة مجهرية عالية الدقة لخلايا وأعضاء خلوية.','create_a_high_quality_wide_3e45f44640.png')"><img src="create_a_high_quality_wide_3e45f44640.png"><h3>🔬 صورة اليوم المجهرية</h3><p>استكشف العالم المجهري.</p></div>
+<div class="card" onclick="openCard('مرض وراثي هذا الأسبوع','فقر الدم المنجلي ناتج عن طفرة استبدال في جين الهيموغلوبين.','create_a_high_quality_wide_3f8e195818.png')"><img src="create_a_high_quality_wide_3f8e195818.png"><h3>🧬 مرض وراثي</h3><p>تعلم عن الأمراض الوراثية.</p></div>
+<div class="card" onclick="openCard('كائن حي مدهش','التارديغراد يستطيع تحمل ظروف بيئية قاسية جداً.','create_an_ultra_detailed_educational_7ca3513039.png')"><img src="create_an_ultra_detailed_educational_7ca3513039.png"><h3>🐻 كائن حي مدهش</h3><p>كائنات تفوق الخيال.</p></div>
+<div class="card" onclick="openCard('عالم أحياء عربي','الجاحظ من أوائل من وصفوا تأثير البيئة في الكائنات الحية.','create_a_high_quality_educational_265f9bce14.png')"><img src="create_a_high_quality_educational_265f9bce14.png"><h3>👩‍🔬 عالم أحياء عربي</h3><p>علماء ألهموا الأجيال.</p></div>
+<div class="card" onclick="openCard('سؤال تفكير','ماذا سيحدث للنظام البيئي إذا اختفت الملقحات؟','create_a_high_quality_wide_640cc07570.png')"><img src="create_a_high_quality_wide_640cc07570.png"><h3>❓ سؤال تفكير</h3><p>حلل واستنتج.</p></div>
+</div></div>
+<div id="modal" class="modal"><span class="close" onclick="closeCard()">&times;</span><div class="modal-content"><img id="mimg"><div class="modal-body"><h2 id="mt"></h2><p id="mp"></p></div></div></div>
+<footer style="background:#006400;color:white;text-align:center;padding:30px;margin-top:50px"><img src="images/icon.png" width="60" style="animation:spin 5s linear infinite"><p>جميع الحقوق محفوظة © أُقْحُوان 2026</p><button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="padding:8px 16px;border:none;border-radius:20px;background:#228B22;color:white;cursor:pointer">↑ أعلى</button></footer>
+<script>
+function openCard(t,p,i){mt.innerText=t;mp.innerText=p;mimg.src=i;modal.classList.add('show')}
+function closeCard(){modal.classList.remove('show')}
+modal.onclick=e=>{if(e.target===modal)closeCard()}
+</script>
+</body></html>
+
