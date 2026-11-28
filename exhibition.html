@@ -42,46 +42,42 @@ nav a{color:#fff;text-decoration:none;margin:0 10px;font-weight:bold}
 
   <div class="grid" id="gallery">
 
-    <!-- كاريكاتير 1 - انسخي هاد البلوك لكل طالب جديد -->
     <div class="card">
       <img src="images/caricature1.png" onclick="openCaricature('DNA الملك 👑','أنا الملك! أنا اللي بقرر لون عيونك وطولك!','images/caricature1.png','سارة - الصف العاشر','DNA هو اللي بيحمل الصفات الوراثية من الآباء للأبناء.')">
       <h3>DNA الملك 👑</h3>
       <p>🎨 سارة - الصف العاشر</p>
       <div class="vote-row">
-        <button class="vote-btn" onclick="vote(this,'c1')">❤️ <span>12</span></button>
+        <button class="vote-btn" onclick="vote(this,'c1','DNA الملك 👑')">❤️ <span>0</span></button>
         <button class="vote-btn" style="background:#E3F2FD;color:#1565C0" onclick="openCaricature('DNA الملك 👑','أنا الملك! أنا اللي بقرر لون عيونك وطولك!','images/caricature1.png','سارة - الصف العاشر','DNA هو اللي بيحمل الصفات الوراثية من الآباء للأبناء.')">👀 عرض</button>
       </div>
     </div>
 
-    <!-- كاريكاتير 2 -->
     <div class="card">
       <img src="images/caricature2.png" onclick="openCaricature('القلب التعبان ❤️','خلص تعبت! بضخ 24 ساعة بدون إجازة!','images/caricature2.png','أحمد - الصف الحادي عشر','القلب بيضخ حوالي 7500 لتر دم كل يوم!')">
       <h3>القلب التعبان ❤️</h3>
       <p>🎨 أحمد - الصف الحادي عشر</p>
       <div class="vote-row">
-        <button class="vote-btn" onclick="vote(this,'c2')">❤️ <span>18</span></button>
+        <button class="vote-btn" onclick="vote(this,'c2','القلب التعبان ❤️')">❤️ <span>0</span></button>
         <button class="vote-btn" style="background:#E3F2FD;color:#1565C0" onclick="openCaricature('القلب التعبان ❤️','خلص تعبت! بضخ 24 ساعة بدون إجازة!','images/caricature2.png','أحمد - الصف الحادي عشر','القلب بيضخ حوالي 7500 لتر دم كل يوم!')">👀 عرض</button>
       </div>
     </div>
 
-    <!-- كاريكاتير 3 -->
     <div class="card">
       <img src="images/caricature3.png" onclick="openCaricature('البكتيريا الزعيمة 🦠','أنا هون! أنا أقوى منكم كلكم!','images/caricature3.png','لين - الصف الثاني عشر','بعض البكتيريا مفيدة، مثل بكتيريا الزبادي، وبعضها ممرض.')">
       <h3>البكتيريا الزعيمة 🦠</h3>
       <p>🎨 لين - الصف الثاني عشر</p>
       <div class="vote-row">
-        <button class="vote-btn" onclick="vote(this,'c3')">❤️ <span>9</span></button>
+        <button class="vote-btn" onclick="vote(this,'c3','البكتيريا الزعيمة 🦠')">❤️ <span>0</span></button>
         <button class="vote-btn" style="background:#E3F2FD;color:#1565C0" onclick="openCaricature('البكتيريا الزعيمة 🦠','أنا هون! أنا أقوى منكم كلكم!','images/caricature3.png','لين - الصف الثاني عشر','بعض البكتيريا مفيدة، مثل بكتيريا الزبادي، وبعضها ممرض.')">👀 عرض</button>
       </div>
     </div>
 
-    <!-- كاريكاتير 4 -->
     <div class="card">
       <img src="images/caricature4.png" onclick="openCaricature('الضفدع الأمير 🐸','كنت شرغوف وصرت أمير!','images/caricature4.png','مريم - الصف العاشر','الضفدع من البرمائيات، بيبدأ حياته كشرغوف في الماء.')">
       <h3>الضفدع الأمير 🐸</h3>
       <p>🎨 مريم - الصف العاشر</p>
       <div class="vote-row">
-        <button class="vote-btn" onclick="vote(this,'c4')">❤️ <span>15</span></button>
+        <button class="vote-btn" onclick="vote(this,'c4','الضفدع الأمير 🐸')">❤️ <span>0</span></button>
         <button class="vote-btn" style="background:#E3F2FD;color:#1565C0" onclick="openCaricature('الضفدع الأمير 🐸','كنت شرغوف وصرت أمير!','images/caricature4.png','مريم - الصف العاشر','الضفدع من البرمائيات، بيبدأ حياته كشرغوف في الماء.')">👀 عرض</button>
       </div>
     </div>
@@ -89,7 +85,6 @@ nav a{color:#fff;text-decoration:none;margin:0 10px;font-weight:bold}
   </div>
 </div>
 
-<!-- ===== فوتر أقحوان ===== -->
 <footer style="background:#006400;color:#fff;text-align:center;padding:30px 15px;margin-top:40px">
   <img src="images/icon.png" width="60" style="animation:spin 5s linear infinite;display:block;margin:0 auto 10px">
   <p style="margin:0 0 12px;font-weight:bold">جميع الحقوق محفوظة © أُقْحُوان 2026 🌼</p>
@@ -99,6 +94,8 @@ nav a{color:#fff;text-decoration:none;margin:0 10px;font-weight:bold}
 <div id="carModal" class="modal"><span class="close" onclick="closeCar()">&times;</span><div class="modal-content"><img id="cImg"><div class="modal-body"><span class="badge" id="cArtist"></span><h2 id="cTitle"></h2><p id="cJoke" style="font-size:20px;font-weight:bold;color:#006400"></p><p id="cInfo" style="color:#555;background:#F1F8E9;padding:14px;border-radius:12px"></p><p style="color:#888">عجبتك؟ ارجع للمعرض وصوّت ❤️</p></div></div></div>
 
 <script>
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbxkp1Dk5KJFSGIGehl5eMO53JOukZ6kid4jCpkCW3Evq89phUJaXJfN-lyQpC9Tyn2a/exec";
+
 function openCaricature(title,joke,img,artist,info){
   document.getElementById('cTitle').textContent=title;
   document.getElementById('cJoke').textContent='"'+joke+'"';
@@ -110,18 +107,46 @@ function openCaricature(title,joke,img,artist,info){
 function closeCar(){document.getElementById('carModal').classList.remove('show')}
 document.getElementById('carModal').onclick=e=>{if(e.target.id==='carModal')closeCar()}
 
-function vote(btn,id){
-  let span=btn.querySelector('span');
-  let count=parseInt(span.textContent);
-  if(btn.classList.contains('voted')){
-    btn.classList.remove('voted'); span.textContent=count-1; btn.innerHTML='❤️ <span>'+(count-1)+'</span>';
-    localStorage.removeItem('voted_'+id);
-  } else {
-    btn.classList.add('voted'); span.textContent=count+1; btn.innerHTML='❤️ صوّتت! <span>'+(count+1)+'</span>';
-    localStorage.setItem('voted_'+id,'1');
+function vote(btn,id,title){
+  if(localStorage.getItem('voted_'+id)){
+    alert("صوّتت قبل لهاي الرسمة! ❤️ ما بصير تصوّت مرتين");
+    return;
   }
-  updateLeader();
+  let name = prompt("اكتب اسمك الكامل عشان ينحسب صوتك:");
+  if(!name || name.trim().length < 2){ alert("لازم تكتب اسمك!"); return; }
+  let className = prompt("أي صف؟ مثال: عاشر");
+  if(!className) className = "";
+
+  let oldText = btn.innerHTML;
+  btn.textContent = "جارٍ إرسال صوتك... ⏳";
+
+  fetch(SHEET_URL, {
+    method: "POST",
+    body: JSON.stringify({name: name.trim(), className: className, art: title})
+  }).then(r => r.json()).then(res => {
+    if(res.status === "duplicate"){
+      alert("هاد الاسم صوّت قبل لهاي الرسمة! ما بنفع مرتين 😉");
+      btn.innerHTML = oldText;
+      // منعو يرجع يجرب من نفس الجوال
+      localStorage.setItem('voted_'+id,'1');
+      return;
+    }
+    localStorage.setItem('voted_'+id,'1');
+    let span = btn.querySelector('span');
+    // بعد ما نرجع النص، نجيب العدد الحالي
+    btn.innerHTML = oldText;
+    span = btn.querySelector('span');
+    let count = parseInt(span.textContent) + 1;
+    btn.classList.add('voted');
+    btn.innerHTML = '❤️ صوّتت! <span>'+count+'</span>';
+    updateLeader();
+    alert("شكراً " + name + "! وصل صوتك للمعلمة ✅");
+  }).catch(err => {
+    btn.innerHTML = oldText;
+    alert("في مشكلة بالإنترنت، جرب مرة تانية");
+  });
 }
+
 function updateLeader(){
   let max=0, name='';
   document.querySelectorAll('.card').forEach(card=>{
@@ -130,14 +155,33 @@ function updateLeader(){
     if(v>max){max=v; name=t}
   });
   if(max>0) document.getElementById('leader').textContent=name+' - '+max+' قلب ❤️';
+  else document.getElementById('leader').textContent='لسا ما حدا صوّت، كن أول واحد!';
 }
+
+async function loadRealVotes(){
+  try{
+    let res = await fetch(SHEET_URL);
+    let counts = await res.json();
+    document.querySelectorAll('.card').forEach(card=>{
+      let title = card.querySelector('h3').textContent;
+      if(counts[title] !== undefined){
+        card.querySelector('.vote-btn span').textContent = counts[title];
+      }
+    });
+    updateLeader();
+  }catch(e){}
+}
+
+// استرجاع شكل الزر لو صوّت قبل
 document.querySelectorAll('.vote-btn').forEach((btn,idx)=>{
   let id='c'+(idx+1);
   if(localStorage.getItem('voted_'+id)){
     btn.classList.add('voted');
-    let span=btn.querySelector('span'); btn.innerHTML='❤️ صوّتت! <span>'+span.textContent+'</span>';
+    let span=btn.querySelector('span');
+    btn.innerHTML='❤️ صوّتت! <span>'+span.textContent+'</span>';
   }
 });
+loadRealVotes();
 updateLeader();
 </script>
 </body></html>
