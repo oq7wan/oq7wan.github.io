@@ -94,7 +94,7 @@ nav a{color:#fff;text-decoration:none;margin:0 10px;font-weight:bold}
 <div id="carModal" class="modal"><span class="close" onclick="closeCar()">&times;</span><div class="modal-content"><img id="cImg"><div class="modal-body"><span class="badge" id="cArtist"></span><h2 id="cTitle"></h2><p id="cJoke" style="font-size:20px;font-weight:bold;color:#006400"></p><p id="cInfo" style="color:#555;background:#F1F8E9;padding:14px;border-radius:12px"></p><p style="color:#888">عجبتك؟ ارجع للمعرض وصوّت ❤️</p></div></div></div>
 
 <script>
-const SHEET_URL = "https://script.google.com/macros/s/AKfycbxkp1Dk5KJFSGIGehl5eMO53JOukZ6kid4jCpkCW3Evq89phUJaXJfN-lyQpC9Tyn2a/exec";
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbw4YXpVM5scIjlE2x1OtNi_a5EznZxMXV4rnXagiS8mwoUrBR1plwDJjrDqyErVm1fc/exec";
 
 function openCaricature(title,joke,img,artist,info){
   document.getElementById('cTitle').textContent=title;
@@ -122,25 +122,18 @@ function vote(btn,id,title){
 
   fetch(SHEET_URL, {
     method: "POST",
-    body: JSON.stringify({name: name.trim(), className: className, art: title})
-  }).then(r => r.json()).then(res => {
-    if(res.status === "duplicate"){
-      alert("هاد الاسم صوّت قبل لهاي الرسمة! ما بنفع مرتين 😉");
-      btn.innerHTML = oldText;
-      // منعو يرجع يجرب من نفس الجوال
-      localStorage.setItem('voted_'+id,'1');
-      return;
-    }
+    mode: "no-cors",
+    headers: {"Content-Type": "text/plain"},
+    body: new URLSearchParams({name: name.trim(), className: className, art: title})
+  }).then(() => {
     localStorage.setItem('voted_'+id,'1');
-    let span = btn.querySelector('span');
-    // بعد ما نرجع النص، نجيب العدد الحالي
     btn.innerHTML = oldText;
-    span = btn.querySelector('span');
+    let span = btn.querySelector('span');
     let count = parseInt(span.textContent) + 1;
     btn.classList.add('voted');
     btn.innerHTML = '❤️ صوّتت! <span>'+count+'</span>';
     updateLeader();
-    alert("شكراً " + name + "! وصل صوتك للمعلمة ✅");
+    alert("شكراً " + name + "! وصل صوتك للمعلمة ✅ روحي شوفي الشيت");
   }).catch(err => {
     btn.innerHTML = oldText;
     alert("في مشكلة بالإنترنت، جرب مرة تانية");
@@ -172,7 +165,6 @@ async function loadRealVotes(){
   }catch(e){}
 }
 
-// استرجاع شكل الزر لو صوّت قبل
 document.querySelectorAll('.vote-btn').forEach((btn,idx)=>{
   let id='c'+(idx+1);
   if(localStorage.getItem('voted_'+id)){
