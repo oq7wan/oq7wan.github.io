@@ -82,6 +82,26 @@ nav a{color:#fff;text-decoration:none;margin:0 10px;font-weight:bold}
       </div>
     </div>
 
+    <div class="card">
+      <img src="images/caricature4.png" onclick="openCaricature('الضفدع الأمير 🐸','كنت شرغوف وصرت أمير!','images/caricature4.png','مريم - الصف العاشر','الضفدع من البرمائيات، بيبدأ حياته كشرغوف في الماء.')">
+      <h3>الضفدع الأمير 🐸</h3>
+      <p>🎨 مريم - الصف العاشر</p>
+      <div class="vote-row">
+        <button class="vote-btn" onclick="vote(this,'c4','الضفدع الأمير 🐸')">❤️ <span>0</span></button>
+        <button class="vote-btn" style="background:#E3F2FD;color:#1565C0" onclick="openCaricature('الضفدع الأمير 🐸','كنت شرغوف وصرت أمير!','images/caricature4.png','مريم - الصف العاشر','الضفدع من البرمائيات، بيبدأ حياته كشرغوف في الماء.')">👀 عرض</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/caricature4.png" onclick="openCaricature('الضفدع الأمير 🐸','كنت شرغوف وصرت أمير!','images/caricature4.png','مريم - الصف العاشر','الضفدع من البرمائيات، بيبدأ حياته كشرغوف في الماء.')">
+      <h3>الضفدع الأمير 🐸</h3>
+      <p>🎨 مريم - الصف العاشر</p>
+      <div class="vote-row">
+        <button class="vote-btn" onclick="vote(this,'c4','الضفدع الأمير 🐸')">❤️ <span>0</span></button>
+        <button class="vote-btn" style="background:#E3F2FD;color:#1565C0" onclick="openCaricature('الضفدع الأمير 🐸','كنت شرغوف وصرت أمير!','images/caricature4.png','مريم - الصف العاشر','الضفدع من البرمائيات، بيبدأ حياته كشرغوف في الماء.')">👀 عرض</button>
+      </div>
+    </div>
+
   </div>
 </div>
 
@@ -94,7 +114,7 @@ nav a{color:#fff;text-decoration:none;margin:0 10px;font-weight:bold}
 <div id="carModal" class="modal"><span class="close" onclick="closeCar()">&times;</span><div class="modal-content"><img id="cImg"><div class="modal-body"><span class="badge" id="cArtist"></span><h2 id="cTitle"></h2><p id="cJoke" style="font-size:20px;font-weight:bold;color:#006400"></p><p id="cInfo" style="color:#555;background:#F1F8E9;padding:14px;border-radius:12px"></p><p style="color:#888">عجبتك؟ ارجع للمعرض وصوّت ❤️</p></div></div></div>
 
 <script>
-const SHEET_URL = "https://script.google.com/macros/s/AKfycbw4YXpVM5scIjlE2x1OtNi_a5EznZxMXV4rnXagiS8mwoUrBR1plwDJjrDqyErVm1fc/exec";
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbw1jgLyhCFrwkew33n9cM8VM5rsDihtXJ-ehJxaHQlHseX-q1UEV12y68moRf8CdocK/exec";
 
 function openCaricature(title,joke,img,artist,info){
   document.getElementById('cTitle').textContent=title;
