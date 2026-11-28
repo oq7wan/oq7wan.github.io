@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معرض كاريكاتير الأحياء | مجلة أقحوان</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;font-family:'Tajawal',sans-serif}
+body{margin:0;background:#FFF8E1;padding-top:160px}
+header{background:#006400;color:#fff;height:100px;position:fixed;top:0;width:100%;display:flex;align-items:center;justify-content:center;z-index:1000}
+nav{background:#228B22;position:fixed;top:100px;width:100%;padding:10px;text-align:center;z-index:999}
+nav a{color:#fff;text-decoration:none;margin:0 10px;font-weight:bold}
+.container{max-width:1100px;margin:auto;padding:30px 20px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px;text-align:right}
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 5px 15px rgba(0,0,0,.12);cursor:pointer;transition:.3s}
+.card:hover{transform:translateY(-8px)}
+.card img{width:100%;height:280px;object-fit:cover}
+.card h3{color:#006400;padding:12px 15px 2px;margin:0}
+.card p{padding:0 15px;color:#555;margin:6px 0}
+.vote-row{display:flex;gap:8px;padding:12px 15px 18px}
+.vote-btn{flex:1;padding:10px;border:none;border-radius:12px;background:#FFE0E0;color:#D32F2F;font-weight:bold;cursor:pointer;font-size:16px}
+.vote-btn.voted{background:#D32F2F;color:#fff}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:20px;z-index:5000}
+.modal.show{display:flex}
+.modal-content{background:#fff;max-width:750px;width:95%;border-radius:20px;overflow:hidden;max-height:90vh;overflow-y:auto}
+.modal-content img{width:100%;height:400px;object-fit:cover}
+.modal-body{padding:25px;text-align:center}
+.close{position:absolute;left:25px;top:15px;color:#fff;font-size:40px;cursor:pointer;z-index:6000}
+.badge{display:inline-block;background:#FF9800;color:#fff;padding:6px 14px;border-radius:20px;font-weight:bold;margin-bottom:10px}
+</style>
+</head>
+<body>
+<header><h1>🎨 معرض كاريكاتير الأحياء</h1></header>
+<nav>
+  <a href="index.html">🏠 الرئيسية</a>
+  <a href="caricature.html">🎨 المعرض</a>
+</nav>
+
+<div class="container">
+  <h2 style="color:#006400">معرض أقحوان للكاريكاتير 🖌️</h2>
+  <p style="color:#555;font-size:18px">ارسم أو ولّد بالذكاء الاصطناعي كاريكاتير عن درس أحياء، ابعته للمعلمة، وصوّت لأحلى رسمة!</p>
+  <div style="background:#fff;border:2px dashed #006400;border-radius:16px;padding:18px;margin:20px 0">
+    <h3 style="margin:0;color:#006400">📩 كيف تشارك؟</h3>
+    <p style="color:#555">1. ارسم أو اطلب من الذكاء الاصطناعي يرسم فكرتك<br>2. ابعت الصورة للمعلمة + اسمك + عنوان الكاريكاتير + المعلومة العلمية<br>3. المعلمة بتنشرها هون، ورفقاتك بصوتوا ❤️</p>
+    <p style="font-weight:bold;color:#D32F2F">🏆 أكتر رسمة بتجيب قلوب بتفوز بلقب: فنان أقحوان الأسبوع!</p>
+  </div>
+
+  <div style="background:#FFEB3B;padding:12px;border-radius:12px;font-weight:bold;margin-bottom:20px">👑 المتصدر حالياً: <span id="leader">لسا ما حدا صوّت، كن أول واحد!</span></div>
+
+  <div class="grid" id="gallery">
+
+    <!-- كاريكاتير 1 - انسخي هاد البلوك لكل طالب جديد -->
+    <div class="card">
+      <img src="images/caricature1.png" onclick="openCaricature('DNA الملك 👑','أنا الملك! أنا اللي بقرر لون عيونك وطولك!','images/caricature1.png','سارة - الصف العاشر','DNA هو اللي بيحمل الصفات الوراثية من الآباء للأبناء.')">
+      <h3>DNA الملك 👑</h3>
+      <p>🎨 سارة - الصف العاشر</p>
+      <div class="vote-row">
+        <button class="vote-btn" onclick="vote(this,'c1')">❤️ <span>12</span></button>
+        <button class="vote-btn" style="background:#E3F2FD;color:#1565C0" onclick="openCaricature('DNA الملك 👑','أنا الملك! أنا اللي بقرر لون عيونك وطولك!','images/caricature1.png','سارة - الصف العاشر','DNA هو اللي بيحمل الصفات الوراثية من الآباء للأبناء.')">👀 عرض</button>
+      </div>
+    </div>
+
+    <!-- كاريكاتير 2 -->
+    <div class="card">
+      <img src="images/caricature2.png" onclick="openCaricature('القلب التعبان ❤️','خلص تعبت! بضخ 24 ساعة بدون إجازة!','images/caricature2.png','أحمد - الصف الحادي عشر','القلب بيضخ حوالي 7500 لتر دم كل يوم!')">
+      <h3>القلب التعبان ❤️</h3>
+      <p>🎨 أحمد - الصف الحادي عشر</p>
+      <div class="vote-row">
+        <button class="vote-btn" onclick="vote(this,'c2')">❤️ <span>18</span></button>
+        <button class="vote-btn" style="background:#E3F2FD;color:#1565C0" onclick="openCaricature('القلب التعبان ❤️','خلص تعبت! بضخ 24 ساعة بدون إجازة!','images/caricature2.png','أحمد - الصف الحادي عشر','القلب بيضخ حوالي 7500 لتر دم كل يوم!')">👀 عرض</button>
+      </div>
+    </div>
+
+    <!-- كاريكاتير 3 -->
+    <div class="card">
+      <img src="images/caricature3.png" onclick="openCaricature('البكتيريا الزعيمة 🦠','أنا هون! أنا أقوى منكم كلكم!','images/caricature3.png','لين - الصف الثاني عشر','بعض البكتيريا مفيدة، مثل بكتيريا الزبادي، وبعضها ممرض.')">
+      <h3>البكتيريا الزعيمة 🦠</h3>
+      <p>🎨 لين - الصف الثاني عشر</p>
+      <div class="vote-row">
+        <button class="vote-btn" onclick="vote(this,'c3')">❤️ <span>9</span></button>
+        <button class="vote-btn" style="background:#E3F2FD;color:#1565C0" onclick="openCaricature('البكتيريا الزعيمة 🦠','أنا هون! أنا أقوى منكم كلكم!','images/caricature3.png','لين - الصف الثاني عشر','بعض البكتيريا مفيدة، مثل بكتيريا الزبادي، وبعضها ممرض.')">👀 عرض</button>
+      </div>
+    </div>
+
+    <!-- كاريكاتير 4 -->
+    <div class="card">
+      <img src="images/caricature4.png" onclick="openCaricature('الضفدع الأمير 🐸','كنت شرغوف وصرت أمير!','images/caricature4.png','مريم - الصف العاشر','الضفدع من البرمائيات، بيبدأ حياته كشرغوف في الماء.')">
+      <h3>الضفدع الأمير 🐸</h3>
+      <p>🎨 مريم - الصف العاشر</p>
+      <div class="vote-row">
+        <button class="vote-btn" onclick="vote(this,'c4')">❤️ <span>15</span></button>
+        <button class="vote-btn" style="background:#E3F2FD;color:#1565C0" onclick="openCaricature('الضفدع الأمير 🐸','كنت شرغوف وصرت أمير!','images/caricature4.png','مريم - الصف العاشر','الضفدع من البرمائيات، بيبدأ حياته كشرغوف في الماء.')">👀 عرض</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="carModal" class="modal"><span class="close" onclick="closeCar()">&times;</span><div class="modal-content"><img id="cImg"><div class="modal-body"><span class="badge" id="cArtist"></span><h2 id="cTitle"></h2><p id="cJoke" style="font-size:20px;font-weight:bold;color:#006400"></p><p id="cInfo" style="color:#555;background:#F1F8E9;padding:14px;border-radius:12px"></p><p style="color:#888">عجبتك؟ ارجع للمعرض وصوّت ❤️</p></div></div></div>
+
+<script>
+function openCaricature(title,joke,img,artist,info){
+  document.getElementById('cTitle').textContent=title;
+  document.getElementById('cJoke').textContent='"'+joke+'"';
+  document.getElementById('cImg').src=img;
+  document.getElementById('cArtist').textContent='🎨 '+artist;
+  document.getElementById('cInfo').textContent='💡 المعلومة العلمية: '+info;
+  document.getElementById('carModal').classList.add('show');
+}
+function closeCar(){document.getElementById('carModal').classList.remove('show')}
+document.getElementById('carModal').onclick=e=>{if(e.target.id==='carModal')closeCar()}
+
+function vote(btn,id){
+  let span=btn.querySelector('span');
+  let count=parseInt(span.textContent);
+  if(btn.classList.contains('voted')){
+    btn.classList.remove('voted'); span.textContent=count-1; btn.innerHTML='❤️ <span>'+(count-1)+'</span>';
+    localStorage.removeItem('voted_'+id);
+  } else {
+    btn.classList.add('voted'); span.textContent=count+1; btn.innerHTML='❤️ صوّتت! <span>'+(count+1)+'</span>';
+    localStorage.setItem('voted_'+id,'1');
+  }
+  updateLeader();
+}
+function updateLeader(){
+  let max=0, name='';
+  document.querySelectorAll('.card').forEach(card=>{
+    let v=parseInt(card.querySelector('.vote-btn span').textContent);
+    let t=card.querySelector('h3').textContent;
+    if(v>max){max=v; name=t}
+  });
+  if(max>0) document.getElementById('leader').textContent=name+' - '+max+' قلب ❤️';
+}
+// استرجاع تصويت الطالب لو صوّت قبل
+document.querySelectorAll('.vote-btn').forEach((btn,idx)=>{
+  let id='c'+(idx+1);
+  if(localStorage.getItem('voted_'+id)){
+    btn.classList.add('voted');
+    let span=btn.querySelector('span'); btn.innerHTML='❤️ صوّتت! <span>'+span.textContent+'</span>';
+  }
+});
+updateLeader();
+</script>
+</body></html>
