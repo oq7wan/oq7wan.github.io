@@ -28,6 +28,7 @@ nav a{color:#fff;text-decoration:none;margin:0 10px;font-weight:bold}
 .modal-body{padding:25px;text-align:center}
 .close{position:absolute;left:25px;top:15px;color:#fff;font-size:40px;cursor:pointer;z-index:6000}
 .badge{display:inline-block;background:#FF9800;color:#fff;padding:6px 14px;border-radius:20px;font-weight:bold;margin-bottom:10px}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -36,6 +37,7 @@ nav a{color:#fff;text-decoration:none;margin:0 10px;font-weight:bold}
   <a href="index.html">🏠 الرئيسية</a>
 </nav>
 
+<div class="container">
   <div style="background:#FFEB3B;padding:12px;border-radius:12px;font-weight:bold;margin-bottom:20px">👑 المتصدر حالياً: <span id="leader">لسا ما حدا صوّت، كن أول واحد!</span></div>
 
   <div class="grid" id="gallery">
@@ -87,6 +89,13 @@ nav a{color:#fff;text-decoration:none;margin:0 10px;font-weight:bold}
   </div>
 </div>
 
+<!-- ===== فوتر أقحوان ===== -->
+<footer style="background:#006400;color:#fff;text-align:center;padding:30px 15px;margin-top:40px">
+  <img src="images/icon.png" width="60" style="animation:spin 5s linear infinite;display:block;margin:0 auto 10px">
+  <p style="margin:0 0 12px;font-weight:bold">جميع الحقوق محفوظة © أُقْحُوان 2026 🌼</p>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="padding:8px 18px;border:none;border-radius:20px;background:#228B22;color:white;cursor:pointer;font-weight:bold">↑ أعلى</button>
+</footer>
+
 <div id="carModal" class="modal"><span class="close" onclick="closeCar()">&times;</span><div class="modal-content"><img id="cImg"><div class="modal-body"><span class="badge" id="cArtist"></span><h2 id="cTitle"></h2><p id="cJoke" style="font-size:20px;font-weight:bold;color:#006400"></p><p id="cInfo" style="color:#555;background:#F1F8E9;padding:14px;border-radius:12px"></p><p style="color:#888">عجبتك؟ ارجع للمعرض وصوّت ❤️</p></div></div></div>
 
 <script>
@@ -122,7 +131,6 @@ function updateLeader(){
   });
   if(max>0) document.getElementById('leader').textContent=name+' - '+max+' قلب ❤️';
 }
-// استرجاع تصويت الطالب لو صوّت قبل
 document.querySelectorAll('.vote-btn').forEach((btn,idx)=>{
   let id='c'+(idx+1);
   if(localStorage.getItem('voted_'+id)){
