@@ -52,20 +52,25 @@ footer{background:#006400;color:#fff;text-align:center;padding:30px;margin-top:5
 <div class="card" onclick="openCard('عالم أحياء','غريغور مندل هو أبو علم الوراثة. درس نبات البازلاء في حديقة ديره ولاحظ كيف تنتقل الصفات مثل لون الزهرة وطول النبات من الآباء إلى الأبناء. ومن خلال تجاربه وضع قوانين الوراثة التي ندرسها حتى اليوم.','images/scientist.png')"><img src="images/scientist.png"><h3>👩‍🔬 عالم أحياء</h3><p>علماء أسهموا في فك أسرار علم الأحياء</p></div>
 <div class="card" onclick="openCard('من آيات الله في الكون','قال تعالى: هذا خلق الله فأروني ماذا خلق الذين من دونه بل الظالمون في ضلال مبين. سورة لقمان - الآية 11','images/questionOftheWeek.png')"><img src="images/questionOftheWeek.png"><h3> من آيات الله في الكون </h3><p> تَفَكَّر </p></div>
  <div class="card" onclick="openCard('كائن حي مدهش','الأكسولوتل هو كائن حي مدهش يعيش في المكسيك ويلقب بالوحش المبتسم. هو كائن مدهش لأنه يستطيع إعادة بناء أجزاء من جسده من جديد، فإذا فقد ذراعه أو حتى جزءا من قلبه ينمو من جديد! لذلك يدرسه العلماء ليفهموا كيف يمكن للإنسان أن يعالج جروحه في المستقبل.','images/wonderOrganism.png')"><img src="images/wonderOrganism.png"><h3>🐻 كائن حي مدهش</h3><p> في كل مخلوق حكاية ستدهشك </p></div>
+
+ <!-- ===== لعبة 1 - مصلحة ===== -->
  <div class="card" onclick="openGame()">
 <div style="position:relative">
 <img src="images/hiddenImage.png" alt="الصورة المخفية">
-<div style="position:absolute;inset:0;background:rgba(255,204,128,0.95);display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:3px;padding:3px">
+<!-- شلت الخلفية البرتقالية من هون، خليت الغطاء شفاف -->
+<div style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:3px;padding:3px">
 <div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div>
 <div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div>
 <div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div>
 <div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:4px">❓</div>
 </div>
-<span style="position:absolute;top:12px;right:12px;background:#FF9800;color:#fff;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold;z-index:2">🎮 لعبة 1</span>
 </div>
-<h3>🔍 الصورة المخفية</h3>
+<!-- الشارة صارت أسفل الصورة زي لعبة 2 و 3 -->
+<span style="display:inline-block;margin:0 15px;background:#FF9800;color:#fff;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold">🎮 لعبة 1</span>
+<h3 style="padding-top:10px">🔍 الصورة المخفية</h3>
 <p>اضغط لتكبير اللعبة والعب! كل مربع بتكشفه بيخسرك 5 نقاط.</p>
 </div>
+
 <div class="card" onclick="openQuiz()">
 <img src="images/play.png" alt="مختبر التحدي">
 <span style="display:inline-block;margin:0 15px;background:#7B1FA2;color:#fff;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold">🧪 لعبة 2</span>
@@ -81,10 +86,14 @@ footer{background:#006400;color:#fff;text-align:center;padding:30px;margin-top:5
 </div></div>
  
 <div id="modal" class="modal"><span class="close" onclick="closeCard()">&times;</span><div class="modal-content"><img id="mimg"><div class="modal-body"><h2 id="mt"></h2><div id="mp"></div></div></div></div>
+
+<!-- ===== مودال لعبة 1 - مصلح ===== -->
 <div id="gameModal" class="modal"><span class="close" onclick="closeGame()">&times;</span><div class="modal-content">
 <div style="position:relative">
-<img src="images/play.png" style="height:380px" alt="الصورة المخفية">
-<div id="gridCover" style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:4px;background:#fff;padding:4px"></div>
+<!-- غيرت الصورة من play.png إلى hiddenImage.png عشان هي الصورة المطلوبة -->
+<img src="images/hiddenImage.png" style="height:380px" alt="الصورة المخفية">
+<!-- شلت background:#fff من هون، هذا كان سبب الشاشة البيضاء -->
+<div id="gridCover" style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:4px;background:transparent;padding:4px"></div>
 </div>
 <div class="modal-body" style="text-align:center">
 <h2 style="color:#006400;margin-top:0">🔍 الصورة المخفية</h2>
@@ -102,6 +111,7 @@ footer{background:#006400;color:#fff;text-align:center;padding:30px;margin-top:5
 <button onclick="resetGame()" style="width:100%;padding:10px;border:1.5px solid #FF9800;background:#fff;color:#E65100;border-radius:12px;font-weight:bold;cursor:pointer">العب مرة تانية 🔄</button>
 </div>
 </div></div>
+
 <div id="quizModal" class="modal"><span class="close" onclick="closeQuiz()">&times;</span><div class="modal-content">
 <div style="background:#7B1FA2;color:#fff;padding:25px;text-align:center">
 <h2 style="margin:0">🧪 مختبر التحدي</h2>
@@ -298,4 +308,3 @@ document.getElementById('whoNext').style.display='none';
 }
 </script>
 </body></html>
- 
