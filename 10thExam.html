@@ -213,19 +213,20 @@
     document.getElementById('resultSection').style.display = 'block';
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
-    // إرسال البيانات إلى Google Sheet - هذا هو التعديل
-    const formData = new URLSearchParams();
-    formData.append('name', studentName);
-    formData.append('studentSchool', localStorage.getItem("studentSchool") || "");
-    formData.append('gender', localStorage.getItem("studentGender") || localStorage.getItem("gender") || "");
-    formData.append('score', score);
+    // إرسال النتيجة إلى Google Sheet
+    const rowId = localStorage.getItem("rowId") || localStorage.getItem("studentRowId") || localStorage.getItem("sheetRowId");
 
     fetch("https://script.google.com/macros/s/AKfycbz85QeYarH817s1dPcYUYkvxWThb1LMg-YqZCcOlcaQToj-ThslPU5cF7tlgbypvPdw4g/exec", {
       method: "POST",
-      body: formData
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "updateScore",
+        rowId: rowId,
+        score: score
+      })
     })
     .then(response => response.text())
-    .then(result => console.log("تم الإرسال:", result))
+    .then(result => console.log("تم الإرسال:", result, "rowId:", rowId))
     .catch(error => console.error("فشل الإرسال:", error));
   };
 
