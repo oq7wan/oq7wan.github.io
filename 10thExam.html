@@ -216,7 +216,7 @@
     // إرسال النتيجة إلى Google Sheet
     const rowId = localStorage.getItem("rowId") || localStorage.getItem("studentRowId") || localStorage.getItem("sheetRowId");
 
-    fetch("https://script.google.com/macros/s/AKfycbz85QeYarH817s1dPcYUYkvxWThb1LMg-YqZCcOlcaQToj-ThslPU5cF7tlgbypvPdw4g/exec", {
+    fetch("https://script.google.com/macros/s/AKfycbx9OulZ6MxUyvOQy8pnwxC1Ez_VfUHTXUJs-ggmTCOE3HF6D5lYS9CIvpJ-eus_FvSLtA/exec", {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({
